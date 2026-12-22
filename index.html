@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>Royal Enfield EMI Quotation Calculator</title>
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#b45309;--dark:#111827}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(135deg,#111827,#292524);color:white;padding:22px 16px}
+.head{max-width:980px;margin:auto}.brand{font-size:12px;letter-spacing:2px;color:#fbbf24;font-weight:700}.head h1{font-size:22px;margin:8px 0}.head p{margin:0;color:#d1d5db;font-size:13px}
+main{max-width:980px;margin:18px auto;padding:0 12px 36px}.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 3px 12px #1118270a}
+h2{font-size:15px;margin:0 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line);letter-spacing:.3px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+input{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:9px;font-size:16px;background:white;color:var(--ink)}
+input:focus{outline:2px solid #fbbf24;border-color:#d97706}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:#fffbeb;border:1px solid #fde68a;padding:13px;border-radius:11px}
+.metric span{display:block;font-size:11px;color:#78350f;margin-bottom:6px}.metric strong{font-size:20px;color:#111827;overflow-wrap:anywhere}
+.summary{background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:12px}
+.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #d1d5db;font-size:13px}.line:last-child{border:0;font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+button{border:0;border-radius:9px;padding:12px 16px;font-weight:700;font-size:14px;cursor:pointer}
+.primary{background:#b45309;color:white}.secondary{background:#e5e7eb;color:#111827}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.results{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media print{body{background:white}header{padding:12px}.panel{box-shadow:none;break-inside:avoid;margin-bottom:8px;padding:10px}main{margin:8px auto}.actions,.note.noprint{display:none!important}input{border:0;border-bottom:1px solid #aaa;border-radius:0;padding:5px 0}.panel{border:1px solid #bbb}}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="brand">ROYAL ENFIELD</div><h1>Customer On-Road Quotation & EMI Calculator</h1><p>Enter quotation details to calculate loan amount, EMI and finance deductions.</p></div></header>
+<main>
+<section class="panel">
+<h2>CUSTOMER & VEHICLE DETAILS</h2>
+<div class="grid">
+<div class="field"><label>Customer Name</label><input id="customer" placeholder="Customer name"></div>
+<div class="field"><label>Mobile Number</label><input id="mobile" inputmode="numeric" placeholder="Mobile number"></div>
+<div class="field"><label>Model / Variant</label><input id="model" placeholder="e.g. Classic 350"></div>
+<div class="field"><label>Quotation Date</label><input id="date" type="date"></div>
+<div class="field"><label>Sales Executive</label><input id="sales" placeholder="Sales executive"></div>
+</div>
+</section>
+<section class="panel">
+<h2>ON-ROAD PRICE BREAKUP (₹)</h2>
+<div class="grid">
+<div class="field"><label>Ex-showroom Price (₹)</label><input id="exshow" type="number" min="0" value="0"></div>
+<div class="field"><label>Insurance (₹)</label><input id="insurance" type="number" min="0" value="0"></div>
+<div class="field"><label>RTO / Registration (₹)</label><input id="rto" type="number" min="0" value="0"></div>
+<div class="field"><label>Accessories (₹)</label><input id="accessories" type="number" min="0" value="0"></div>
+<div class="field"><label>Other Charges (₹)</label><input id="other" type="number" min="0" value="0"></div>
+</div>
+</section>
+<section class="panel">
+<h2>FINANCE DETAILS</h2>
+<div class="grid">
+<div class="field"><label>Down Payment (₹)</label><input id="down" type="number" min="0" value="0"></div>
+<div class="field"><label>Annual Interest Rate (%)</label><input id="rate" type="number" min="0" step="0.01" value="10"></div>
+<div class="field"><label>Tenure (Months)</label><input id="tenure" type="number" min="1" step="1" value="36"></div>
+<div class="field"><label>Loan Suraksha / Credit Protect (₹)</label><input id="suraksha" type="number" min="0" value="0"></div>
+</div>
+</section>
+<section class="panel">
+<h2>FINANCE CHARGES & NET DISBURSEMENT (₹)</h2>
+<div class="grid">
+<div class="field"><label>Processing Fee (%)</label><input id="pf" type="number" min="0" step="0.01" value="2.2"></div>
+<div class="field"><label>GST on Processing Fee (%)</label><input id="gst" type="number" min="0" step="0.01" value="18"></div>
+<div class="field"><label>Stamp Duty (Fixed ₹)</label><input id="stamp" type="number" min="0" value="20"></div>
+<div class="field"><label>Documentation Charges (₹)</label><input id="doc" type="number" min="0" value="885"></div>
+<div class="field"><label>RC Collection Charges (₹)</label><input id="rc" type="number" min="0" value="708"></div>
+</div>
+</section>
+<section class="panel">
+<h2>CALCULATION SUMMARY</h2>
+<div class="results">
+<div class="metric"><span>TOTAL ON-ROAD PRICE</span><strong id="onroad">₹0</strong></div>
+<div class="metric"><span>GROSS LOAN AMOUNT</span><strong id="loan">₹0</strong></div>
+<div class="metric"><span>MONTHLY EMI</span><strong id="emi">₹0</strong></div>
+<div class="metric"><span>TOTAL INTEREST</span><strong id="interest">₹0</strong></div>
+<div class="metric"><span>TOTAL FINANCE DEDUCTIONS</span><strong id="deductions">₹0</strong></div>
+<div class="metric"><span>NET DISBURSEMENT</span><strong id="net">₹0</strong></div>
+</div>
+<h2 style="margin-top:18px">CUSTOMER SUMMARY</h2>
+<div class="summary">
+<div class="line"><span>On-road Price</span><b id="s_onroad">₹0</b></div>
+<div class="line"><span>Down Payment</span><b id="s_down">₹0</b></div>
+<div class="line"><span>Net Disbursement</span><b id="s_net">₹0</b></div>
+<div class="line"><span>Down Payment + Net Disbursement</span><b id="s_total">₹0</b></div>
+<div class="line"><span>Loan Amount</span><b id="s_loan">₹0</b></div>
+<div class="line"><span>Interest Rate</span><b id="s_rate">10%</b></div>
+<div class="line"><span>Tenure</span><b id="s_tenure">36 months</b></div>
+<div class="line"><span>Monthly EMI</span><b id="s_emi">₹0</b></div>
+</div>
+<div class="actions noprint"><button class="primary" onclick="window.print()">Print / Save PDF</button><button class="secondary" onclick="resetForm()">Reset Calculator</button></div>
+<p class="note">Calculation follows the supplied workbook: gross loan is increased to cover processing fee (including GST), stamp duty, documentation, RC collection and Loan Suraksha. These charges are deducted to calculate net disbursement. EMI is calculated on the gross loan amount. All amounts are in INR. Verify lender charges and rates before issuing a customer quotation.</p>
+</section>
+<footer>Royal Enfield EMI Quotation Calculator • For quotation assistance</footer>
+</main>
+<script>
+const ids=['customer','mobile','model','date','sales','exshow','insurance','rto','accessories','other','down','rate','tenure','suraksha','pf','gst','stamp','doc','rc'];
+const num=id=>Math.max(0,Number(document.getElementById(id).value)||0);
+const money=n=>'₹'+(Number.isFinite(n)?n:0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){
+ const onroad=['exshow','insurance','rto','accessories','other'].reduce((s,id)=>s+num(id),0);
+ const down=num('down'), rate=num('rate'), months=Math.max(1,Math.floor(num('tenure'))), sur=num('suraksha');
+ const pf=num('pf'), gst=num('gst'), stamp=num('stamp'), doc=num('doc'), rc=num('rc');
+ const denominator=1-(pf/100*(1+gst/100));
+ const loan=denominator>0?(Math.max(0,onroad-down)+sur+stamp+doc+rc)/denominator:0;
+ const processing=loan*pf/100*(1+gst/100);
+ const deductions=processing+stamp+doc+rc+sur;
+ const net=Math.max(0,loan-deductions);
+ const emi=loan<=0?0:(rate===0?loan/months:loan*(rate/1200)/(1-Math.pow(1+rate/1200,-months)));
+ const interest=emi*months-loan;
+ const values={onroad,loan,emi,interest,deductions,net};
+ for(const [k,v] of Object.entries(values))document.getElementById(k).textContent=money(v);
+ document.getElementById('s_onroad').textContent=money(onroad);
+ document.getElementById('s_down').textContent=money(down);
+ document.getElementById('s_net').textContent=money(net);
+ document.getElementById('s_total').textContent=money(down+net);
+ document.getElementById('s_loan').textContent=money(loan);
+ document.getElementById('s_rate').textContent=rate+'%';
+ document.getElementById('s_tenure').textContent=months+' months';
+ document.getElementById('s_emi').textContent=money(emi);
+}
+function resetForm(){ids.forEach(id=>{let e=document.getElementById(id);if(e.tagName==='INPUT'){if(id==='date')e.value=new Date().toISOString().slice(0,10);else if(['rate','tenure','pf','gst','stamp','doc','rc'].includes(id)){e.value=({rate:10,tenure:36,pf:2.2,gst:18,stamp:20,doc:885,rc:708})[id]}else if(['exshow','insurance','rto','accessories','other','down','suraksha'].includes(id))e.value=0;else e.value='';}});calc();}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',calc));
+document.getElementById('date').value=new Date().toISOString().slice(0,10);calc();
+</script>
+</body></html>
